@@ -15,6 +15,7 @@ const friendRoutes = require('./routes/friends');
 const reportRoutes = require('./routes/reports');
 
 const app = express();
+app.set('trust proxy', 1);
 
 // Middleware
 app.use(helmet());
