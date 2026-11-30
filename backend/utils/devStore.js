@@ -336,7 +336,7 @@ const getUserCounts = (userId) => ({
 });
 
 const isDevFallback = (err) => {
-  if (process.env.NODE_ENV === 'development') return true;
+  if (process.env.NODE_ENV === 'development' || !process.env.DB_HOST) return true;
   if (!err) return false;
   return ['ECONNREFUSED', 'ER_ACCESS_DENIED_ERROR', 'ER_BAD_DB_ERROR', 'ENOTFOUND', 'PROTOCOL_CONNECTION_LOST'].includes(err.code);
 };
